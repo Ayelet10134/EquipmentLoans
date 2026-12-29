@@ -1,0 +1,74 @@
+<h2>השאלות</h2>
+
+<form [formGroup]="form" (ngSubmit)="createLoan()" class="loan-form">
+  <select formControlName="itemId">
+    <option [ngValue]="0" disabled>בחרי פריט</option>
+    @for (i of items(); track i.itemId) {
+      <option [ngValue]="i.itemId">{{ i.name }} ({{ i.status }})</option>
+    }
+  </select>
+
+  <select formControlName="memberId">
+    <option [ngValue]="0" disabled>בחרי משאיל</option>
+    @for (m of members(); track m.memberId) {
+      <option [ngValue]="m.memberId">{{ m.fullName }}</option>
+    }
+  </select>
+
+  <input type="date" formControlName="dueDate" />
+
+  <button type="submit" class="btn" [disabled]="saving()">השאלה</button>
+</form>
+
+@if (form.touched && form.invalid) {
+  <p class="err">יש לבחור פריט, משאיל ותאריך החזרה</p>
+}
+
+@if (message()) {
+  <p class="message">{{ message() }}</p>
+}
+
+@if (loading()) {
+  <p>טוען...</p>
+} @else if (error()) {
+  <p class="err">{{ error() }}</p>
+} @else if (loans().length === 0) {
+  <p>אין עדיין השאלות.</p>
+} @else {
+  <table>
+    <thead>
+      <tr>
+        <th>פריט</th>
+        <th>משאיל</th>
+        <th>הושאל</th>
+        <th>להחזיר עד</th>
+        <th>מצב</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (loan of loans(); track loan.loanId) {
+        <tr>
+          <td>{{ loan.itemName }}</td>
+          <td>{{ loan.memberName }}</td>
+          <td>{{ loan.loanDate | date: 'dd/MM/yyyy' }}</td>
+          <td>{{ loan.dueDate | date: 'dd/MM/yyyy' }}</td>
+          <td>
+            @if (loan.returnDate) {
+              <span class="tag returned">הוחזר {{ loan.returnDate | date: 'dd/MM' }}</span>
+            } @else if (isOverdue(loan)) {
+              <span class="tag overdue">באיחור</span>
+            } @else {
+              <span class="tag open">פתוחה</span>
+            }
+          </td>
+          <td>
+            @if (!loan.returnDate) {
+              <button class="link" (click)="returnLoan(loan)">החזרה</button>
+            }
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+}

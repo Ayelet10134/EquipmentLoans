@@ -1,0 +1,16 @@
+.header { display: flex; justify-content: space-between; align-items: center; }
+.btn { background: #2563eb; color: #fff; padding: 8px 16px; border-radius: 6px; text-decoration: none; }
+.error { color: #dc2626; }
+table { width: 100%; border-collapse: collapse; background: #fff; }
+th, td { padding: 10px; border-bottom: 1px solid #e5e7eb; text-align: right; }
+th { color: #6b7280; font-weight: normal; }
+.status { padding: 2px 8px; border-radius: 6px; font-size: 13px; }
+.Available { background: #dcfce7; color: #166534; }
+.InRepair { background: #fef3c7; color: #92400e; }
+.Retired { background: #e5e7eb; color: #374151; }
+.filters { display: flex; gap: 12px; margin: 16px 0; }
+.filters input { flex: 1; padding: 8px; border: 1px solid #d1d5db; border-radius: 6px; }
+.filters select { padding: 8px; border: 1px solid #d1d5db; border-radius: 6px; }
+.message { background: #eff6ff; color: #1e40af; padding: 8px 12px; border-radius: 6px; }
+.actions { display: flex; gap: 12px; align-items: center; }
+.actions button { background: none; border: none; color: #dc2626; cursor: pointer; }

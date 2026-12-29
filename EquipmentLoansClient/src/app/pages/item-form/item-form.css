@@ -1,0 +1,10 @@
+.card { background: #fff; border: 1px solid #e5e7eb; border-radius: 8px; padding: 24px; max-width: 520px; }
+.field { display: flex; flex-direction: column; margin-bottom: 16px; }
+label { color: #374151; margin-bottom: 4px; }
+input, select, textarea { padding: 8px; border: 1px solid #d1d5db; border-radius: 6px; font-family: inherit; }
+input.ng-invalid.ng-touched, select.ng-invalid.ng-touched { border-color: #dc2626; }
+.err { color: #dc2626; font-size: 13px; margin-top: 4px; }
+.server-error { background: #fef2f2; color: #dc2626; padding: 8px 12px; border-radius: 6px; }
+.buttons { display: flex; gap: 16px; align-items: center; }
+.btn { background: #2563eb; color: #fff; padding: 8px 20px; border: none; border-radius: 6px; cursor: pointer; }
+.btn:disabled { background: #93c5fd; }

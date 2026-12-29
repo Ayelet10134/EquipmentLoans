@@ -1,0 +1,14 @@
+<h1>מערכת השאלת ציוד</h1>
+<p>ניהול הציוד של הארגון: רשימת פריטים, פרטים, הוספה ועריכה.</p>
+
+@if (error()) {
+  <p class="error">{{ error() }}</p>
+} @else {
+  <div class="cards">
+    <div class="card"><span>פריטים במערכת</span><b>{{ items().length }}</b></div>
+    <div class="card"><span>זמינים</span><b>{{ available() }}</b></div>
+    <div class="card"><span>בתיקון</span><b>{{ inRepair() }}</b></div>
+  </div>
+}
+
+<a routerLink="/items" class="btn">לרשימת הציוד</a>

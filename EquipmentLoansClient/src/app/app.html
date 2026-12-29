@@ -1,0 +1,10 @@
+<nav class="navbar">
+  <span class="brand">השאלת ציוד</span>
+  <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">בית</a>
+  <a routerLink="/items" routerLinkActive="active">ציוד</a>
+  <a routerLink="/loans" routerLinkActive="active">השאלות</a>
+</nav>
+
+<main class="content">
+  <router-outlet />
+</main>

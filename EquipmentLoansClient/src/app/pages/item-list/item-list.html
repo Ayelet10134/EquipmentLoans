@@ -1,0 +1,59 @@
+<div class="header">
+  <h2>רשימת ציוד</h2>
+  <a routerLink="/items/new" class="btn">+ הוספת פריט</a>
+</div>
+
+@if (loading()) {
+  <p>טוען...</p>
+} @else if (error()) {
+  <p class="error">{{ error() }}</p>
+} @else if (items().length === 0) {
+  <p>אין עדיין פריטים במערכת.</p>
+} @else {
+  <div class="filters">
+    <input type="text" placeholder="חיפוש לפי שם או מספר סידורי"
+           [value]="searchText()"
+           (input)="searchText.set($any($event.target).value)" />
+
+    <select (change)="selectedCategory.set($any($event.target).value)">
+      <option value="">כל הקטגוריות</option>
+      @for (c of categories(); track c) {
+        <option [value]="c">{{ c }}</option>
+      }
+    </select>
+  </div>
+
+  @if (message()) {
+    <p class="message">{{ message() }}</p>
+  }
+
+  @if (filteredItems().length === 0) {
+    <p>לא נמצאו פריטים שמתאימים לחיפוש.</p>
+  } @else {
+    <table>
+      <thead>
+        <tr>
+          <th>שם</th>
+          <th>מספר סידורי</th>
+          <th>קטגוריה</th>
+          <th>סטטוס</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (item of filteredItems(); track item.itemId) {
+          <tr>
+            <td>{{ item.name }}</td>
+            <td>{{ item.serialNumber }}</td>
+            <td>{{ item.categoryName }}</td>
+            <td><span [class]="'status ' + item.status">{{ item.status }}</span></td>
+            <td class="actions">
+              <a [routerLink]="['/items', item.itemId]">פרטים</a>
+              <button (click)="deleteItem(item)">מחיקה</button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+}

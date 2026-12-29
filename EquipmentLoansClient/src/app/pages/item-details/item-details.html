@@ -1,0 +1,25 @@
+@if (loading()) {
+  <p>טוען...</p>
+} @else if (error()) {
+  <p class="error">{{ error() }}</p>
+  <a routerLink="/items">חזרה לרשימה</a>
+} @else if (item(); as current) {
+  <div class="card">
+    <div class="title">
+      <h2>{{ current.name }}</h2>
+      <span [class]="'status ' + current.status">{{ current.status }}</span>
+    </div>
+
+    <table>
+      <tr><td class="label">מספר סידורי</td><td>{{ current.serialNumber }}</td></tr>
+      <tr><td class="label">קטגוריה</td><td>{{ current.categoryName }}</td></tr>
+      <tr><td class="label">תאריך רכישה</td><td>{{ current.purchaseDate | date: 'dd/MM/yyyy' }}</td></tr>
+      <tr><td class="label">תיאור</td><td>{{ current.description || '—' }}</td></tr>
+    </table>
+
+    <div class="buttons">
+      <a [routerLink]="['/items', current.itemId, 'edit']" class="btn">עריכה</a>
+      <a routerLink="/items">חזרה לרשימה</a>
+    </div>
+  </div>
+}

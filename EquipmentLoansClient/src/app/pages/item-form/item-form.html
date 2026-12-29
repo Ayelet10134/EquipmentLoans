@@ -1,0 +1,75 @@
+<h2>{{ itemId === null ? 'הוספת פריט' : 'עריכת פריט' }}</h2>
+
+@if (loading()) {
+  <p>טוען...</p>
+} @else {
+  <form [formGroup]="form" (ngSubmit)="save()" class="card">
+
+    <div class="field">
+      <label>שם הפריט</label>
+      <input formControlName="name" />
+      @if (isInvalid('name')) {
+        @if (form.controls.name.hasError('required')) { <span class="err">שם הוא שדה חובה</span> }
+        @if (form.controls.name.hasError('minlength')) { <span class="err">לפחות 2 תווים</span> }
+        @if (form.controls.name.hasError('maxlength')) { <span class="err">עד 100 תווים</span> }
+      }
+    </div>
+
+    <div class="field">
+      <label>מספר סידורי</label>
+      <input formControlName="serialNumber" />
+      @if (isInvalid('serialNumber')) {
+        <span class="err">מספר סידורי הוא שדה חובה (עד 50 תווים)</span>
+      }
+    </div>
+
+    <div class="field">
+      <label>קטגוריה</label>
+      <select formControlName="categoryId">
+        <option [ngValue]="0" disabled>בחרי קטגוריה</option>
+        @for (c of categories(); track c.categoryId) {
+          <option [ngValue]="c.categoryId">{{ c.name }}</option>
+        }
+      </select>
+      @if (isInvalid('categoryId')) {
+        <span class="err">יש לבחור קטגוריה</span>
+      }
+    </div>
+
+    <div class="field">
+      <label>תאריך רכישה</label>
+      <input type="date" formControlName="purchaseDate" />
+      @if (isInvalid('purchaseDate')) {
+        <span class="err">תאריך רכישה הוא שדה חובה</span>
+      }
+    </div>
+
+    <div class="field">
+      <label>סטטוס</label>
+      <select formControlName="status">
+        @for (s of statuses; track s) {
+          <option [value]="s">{{ s }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="field">
+      <label>תיאור (לא חובה)</label>
+      <textarea formControlName="description" rows="3"></textarea>
+      @if (isInvalid('description')) {
+        <span class="err">עד 500 תווים</span>
+      }
+    </div>
+
+    @if (serverError()) {
+      <p class="server-error">{{ serverError() }}</p>
+    }
+
+    <div class="buttons">
+      <button type="submit" class="btn" [disabled]="saving()">
+        {{ saving() ? 'שומר...' : 'שמירה' }}
+      </button>
+      <a routerLink="/items">ביטול</a>
+    </div>
+  </form>
+}

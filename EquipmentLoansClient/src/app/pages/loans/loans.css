@@ -1,0 +1,13 @@
+.loan-form { display: flex; gap: 8px; margin: 16px 0; flex-wrap: wrap; }
+.loan-form select, .loan-form input { padding: 8px; border: 1px solid #d1d5db; border-radius: 6px; }
+.btn { background: #2563eb; color: #fff; padding: 8px 20px; border: none; border-radius: 6px; cursor: pointer; }
+.err { color: #dc2626; }
+.message { background: #eff6ff; color: #1e40af; padding: 8px 12px; border-radius: 6px; }
+table { width: 100%; border-collapse: collapse; background: #fff; }
+th, td { padding: 10px; border-bottom: 1px solid #e5e7eb; text-align: right; }
+th { color: #6b7280; font-weight: normal; }
+.tag { padding: 2px 8px; border-radius: 6px; font-size: 13px; }
+.open { background: #dbeafe; color: #1e40af; }
+.overdue { background: #fee2e2; color: #991b1b; }
+.returned { background: #e5e7eb; color: #374151; }
+.link { background: none; border: none; color: #2563eb; cursor: pointer; }
